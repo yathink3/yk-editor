@@ -10,11 +10,16 @@ use strum::IntoEnumIterator;
 use wayland_client::{Connection, protocol::wl_data_offer::WlDataOffer};
 use wayland_protocols::wp::primary_selection::zv1::client::zwp_primary_selection_offer_v1::ZwpPrimarySelectionOfferV1;
 
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
 use crate::linux::{
     WaylandClientStatePtr,
     platform::{PIPE_READ_TIMEOUT, paths_from_uri_list, read_fd_with_timeout, uri_list_from_paths},
 };
 use gpui::{ClipboardEntry, ClipboardItem, ExternalPaths, Image, ImageFormat, hash};
+=======
+use crate::linux::platform::{PIPE_READ_TIMEOUT, read_fd_with_timeout};
+use gpui::{ClipboardEntry, ClipboardItem, Image, ImageFormat, hash};
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
 
 /// Text mime types that we'll offer to other programs.
 pub(crate) const TEXT_MIME_TYPES: [&str; 3] =
@@ -26,7 +31,7 @@ pub(crate) const ALLOWED_TEXT_MIME_TYPES: [&str; 2] = ["text/plain;charset=utf-8
 
 pub(crate) struct Clipboard {
     connection: Connection,
-    loop_handle: LoopHandle<'static, WaylandClientStatePtr>,
+    loop_handle: LoopHandle<'static, ()>,
     self_mime: String,
 
     // Internal clipboard
@@ -161,10 +166,7 @@ impl<T: ReceiveData> DataOffer<T> {
 }
 
 impl Clipboard {
-    pub fn new(
-        connection: Connection,
-        loop_handle: LoopHandle<'static, WaylandClientStatePtr>,
-    ) -> Self {
+    pub fn new(connection: Connection, loop_handle: LoopHandle<'static, ()>) -> Self {
         Self {
             connection,
             loop_handle,

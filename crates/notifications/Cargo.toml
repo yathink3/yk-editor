@@ -11,10 +11,14 @@ workspace = true
 [lib]
 path = "src/notifications.rs"
 doctest = false
+test = false
 
 [features]
 test-support = [
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
 
+=======
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
     "gpui/test-support",
     "rpc/test-support",
 ]
@@ -32,12 +36,6 @@ ui.workspace = true
 util.workspace = true
 workspace.workspace = true
 wu_actions.workspace = true
-
-[dev-dependencies]
-client = { workspace = true, features = ["test-support"] }
-gpui = { workspace = true, features = ["test-support"] }
-rpc = { workspace = true, features = ["test-support"] }
-util = { workspace = true, features = ["test-support"] }
 
 [package.metadata.cargo-shear]
 ignored = ["component"]

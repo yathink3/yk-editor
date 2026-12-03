@@ -51,7 +51,11 @@ pub enum IconName {
     ArrowRight,
     ArrowUp,
     ArrowUpRight,
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
     Attach,
+=======
+    AtSign,
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
     AudioOff,
     Backspace,
     Bell,
@@ -87,6 +91,7 @@ pub enum IconName {
     Crosshair,
     CursorIBeam,
     Dash,
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
     ActivityAgent,
     ActivityDebug,
     ActivityExplorer,
@@ -94,6 +99,8 @@ pub enum IconName {
     ActivitySearch,
     ActivitySettings,
     ActivitySourceControl,
+=======
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
     Debug,
     DebugBreakpoint,
     DebugContinue,
@@ -106,6 +113,7 @@ pub enum IconName {
     DebugStepInto,
     DebugStepOut,
     DebugStepOver,
+    Delete,
     Diff,
     DiffSplit,
     DiffSplitAuto,
@@ -128,6 +136,12 @@ pub enum IconName {
     ExpandVertical,
     Eye,
     EyeOff,
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
+=======
+    FastForward,
+    FastForwardOff,
+    FastForwardUltrafast,
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
     File,
     FileCode,
     FileCodeOff,
@@ -166,7 +180,11 @@ pub enum IconName {
     Hash,
     HistoryRerun,
     Image,
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
     Indicator,
+=======
+    Inception,
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
     Info,
     Json,
     Keyboard,
@@ -222,6 +240,7 @@ pub enum IconName {
     SquareDot,
     SquareMinus,
     SquarePlus,
+    SquareR,
     Star,
     Stop,
     Tab,
@@ -231,6 +250,27 @@ pub enum IconName {
     TextWrap,
     TextUnwrap,
     ThisWindow,
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
+=======
+    Thread,
+    ThreadFromSummary,
+    ThreadsSidebarLeftClosed,
+    ThreadsSidebarLeftOpen,
+    ThreadsSidebarRightClosed,
+    ThreadsSidebarRightOpen,
+    ThumbsDown,
+    ThumbsUp,
+    TodoComplete,
+    TodoPending,
+    TodoProgress,
+    ToolDeleteFile,
+    ToolDiagnostics,
+    ToolHammer,
+    ToolPencil,
+    ToolSearch,
+    ToolTerminal,
+    ToolThink,
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
     ToolWeb,
     Trash,
     Triangle,

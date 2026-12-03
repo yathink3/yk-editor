@@ -28,6 +28,10 @@ language.workspace = true
 linkify.workspace = true
 log.workspace = true
 markup5ever_rcdom.workspace = true
+<<<<<<< 00afa2ed6df05b21658bff7378d777d9d2fc33e4
+=======
+mermaid_render.workspace = true
+>>>>>>> 65875b8de2a860e1572ba3a523cd7c566b2d8a36
 pulldown-cmark.workspace = true
 settings.workspace = true
 smallvec.workspace = true
