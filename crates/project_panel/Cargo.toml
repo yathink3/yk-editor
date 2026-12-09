@@ -27,7 +27,6 @@ git.workspace = true
 gpui.workspace = true
 itertools.workspace = true
 menu.workspace = true
-pretty_assertions.workspace = true
 project.workspace = true
 schemars.workspace = true
 serde.workspace = true
@@ -51,7 +50,11 @@ wu_actions.workspace = true
 notifications.workspace = true
 fs.workspace = true
 log.workspace = true
+<<<<<<< 40f40ac9892c3d59f08972f536bd7684e10a1473
 walkdir.workspace = true
+=======
+svg_preview.workspace = true
+>>>>>>> 94abe15e929526bc765baa32280a2d860dfb3a89
 
 [dev-dependencies]
 client = { workspace = true, features = ["test-support"] }
@@ -60,6 +63,7 @@ editor = { workspace = true, features = ["test-support"] }
 git_ui = { workspace = true, features = ["test-support"] }
 gpui = { workspace = true, features = ["test-support"] }
 language = { workspace = true, features = ["test-support"] }
+pretty_assertions.workspace = true
 serde_json.workspace = true
 tempfile.workspace = true
 workspace = { workspace = true, features = ["test-support"] }

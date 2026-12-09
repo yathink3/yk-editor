@@ -27,8 +27,13 @@ release_channel.workspace = true
 sqlez.workspace = true
 sqlez_macros.workspace = true
 util.workspace = true
+<<<<<<< 40f40ac9892c3d59f08972f536bd7684e10a1473
 uuid.workspace = true
 wu_env_vars.workspace = true
+=======
+uuid = { workspace = true, features = ["v5", "v7"] }
+zed_env_vars.workspace = true
+>>>>>>> 94abe15e929526bc765baa32280a2d860dfb3a89
 
 [dev-dependencies]
 gpui = { workspace = true, features = ["test-support"] }

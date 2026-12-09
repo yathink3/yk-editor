@@ -193,7 +193,6 @@ impl Editor {
     pub(super) fn trigger_on_type_formatting(
         &self,
         input: String,
-        window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Option<Task<Result<()>>> {
         if input.chars().count() != 1 {
@@ -216,19 +215,9 @@ impl Editor {
             project.on_type_format(buffer.clone(), buffer_position, input, true, cx)
         })?;
 
-        // Cursors are right-biased, so an edit inserting text at one drags it along. Pin a
-        // left-biased copy, keyed by the current anchor so cursors the user moves are skipped.
-        let snapshot = self.buffer.read(cx).snapshot(cx);
-        let cursors_to_pin = self
-            .selections
-            .disjoint_anchors()
-            .iter()
-            .filter(|selection| selection.start == selection.end)
-            .map(|selection| (selection.head(), snapshot.anchor_before(selection.head())))
-            .collect::<HashMap<_, _>>();
-
-        Some(cx.spawn_in(window, async move |editor, cx| {
+        Some(cx.spawn(async move |editor, cx| {
             if let Some(transaction) = on_type_formatting.await? {
+<<<<<<< 40f40ac9892c3d59f08972f536bd7684e10a1473
                 let (formatted_buffer_id, formatted_ranges) = buffer.update(cx, |buffer, _| {
                     let formatted_ranges = buffer
                         .edited_ranges_for_transaction::<usize>(&transaction)
@@ -297,6 +286,19 @@ impl Editor {
                     }
                     editor.refresh_document_highlights(cx);
                 })?;
+=======
+                if push_to_client_history {
+                    buffer.update(cx, |buffer, _| {
+                        buffer.push_transaction(transaction, Instant::now());
+                        buffer.finalize_last_transaction();
+                    });
+                }
+                editor
+                    .update(cx, |editor, cx| {
+                        editor.refresh_document_highlights(cx);
+                    })
+                    .ok();
+>>>>>>> 94abe15e929526bc765baa32280a2d860dfb3a89
             }
             Ok(())
         }))
@@ -443,6 +445,7 @@ impl Editor {
                         menu.initial_position.to_offset(&snapshot) == position.to_offset(&snapshot)
                     };
                     if position_matches {
+                        self.completion_tasks.clear();
                         return;
                     }
                 }

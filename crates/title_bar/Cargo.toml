@@ -39,6 +39,11 @@ db.workspace = true
 git_ui_core.workspace = true
 gpui.workspace = true
 icons.workspace = true
+<<<<<<< 40f40ac9892c3d59f08972f536bd7684e10a1473
+=======
+livekit_client.workspace = true
+path.workspace = true
+>>>>>>> 94abe15e929526bc765baa32280a2d860dfb3a89
 project.workspace = true
 recent_projects.workspace = true
 remote.workspace = true
@@ -65,5 +70,6 @@ remote = { workspace = true, features = ["test-support"] }
 rpc = { workspace = true, features = ["test-support"] }
 semver.workspace = true
 settings = { workspace = true, features = ["test-support"] }
+theme_settings.workspace = true
 util = { workspace = true, features = ["test-support"] }
 workspace = { workspace = true, features = ["test-support"] }
