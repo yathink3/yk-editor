@@ -1,5 +1,9 @@
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
 [build]
 jobs = 4
+=======
+[target.'cfg(all())']
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
 # v0 mangling scheme provides more detailed backtraces around closures
 rustflags = ["-C", "symbol-mangling-version=v0", "--cfg", "tokio_unstable"]
 
@@ -33,4 +37,4 @@ rustflags = [
 ]
 
 [env]
-MACOSX_DEPLOYMENT_TARGET = "10.15.7"
+MACOSX_DEPLOYMENT_TARGET = "12.0"

@@ -13,6 +13,24 @@ path = "src/mermaid_render.rs"
 doctest = false
 
 [dependencies]
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
 mermaid-rs-renderer.workspace = true
 thiserror.workspace = true
+=======
+anyhow.workspace = true
+gpui.workspace = true
+merman = { workspace = true, features = [
+    "all-diagrams",
+    "layout-cytoscape",
+    "layout-dagre",
+    "svg",
+] }
+serde_json.workspace = true
+tracing.workspace = true
+ztracing.workspace = true
+
+[dev-dependencies]
+assets.workspace = true
+mermaid_render = { workspace = true, features = ["test-support"] }
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
 usvg.workspace = true

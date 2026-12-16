@@ -205,13 +205,31 @@ impl ReleaseChannel {
         }
     }
 
-    /// Returns the application ID that's used by Wayland as application ID
-    /// and WM_CLASS on X11.
-    /// This also has to match the bundle identifier for Zed on macOS.
+    /// Returns the platform-specific application ID for this release channel.
     pub fn app_id(&self) -> &'static str {
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
         match self {
             ReleaseChannel::Dev => "io.github.yathink3.yk-editor-dev",
             ReleaseChannel::Stable => "io.github.yathink3.yk-editor",
+=======
+        if cfg!(target_os = "windows") {
+            // Must match the AppUserModelID on the Windows installer's shortcuts.
+            match self {
+                ReleaseChannel::Dev => "ZedIndustries.Zed.Dev",
+                ReleaseChannel::Nightly => "ZedIndustries.Zed.Nightly",
+                ReleaseChannel::Preview => "ZedIndustries.Zed.Preview",
+                ReleaseChannel::Stable => "ZedIndustries.Zed",
+            }
+        } else {
+            // Used as the Wayland application ID and X11 WM_CLASS.
+            // Must also match the macOS bundle identifier.
+            match self {
+                ReleaseChannel::Dev => "dev.zed.Zed-Dev",
+                ReleaseChannel::Nightly => "dev.zed.Zed-Nightly",
+                ReleaseChannel::Preview => "dev.zed.Zed-Preview",
+                ReleaseChannel::Stable => "dev.zed.Zed",
+            }
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
         }
     }
 

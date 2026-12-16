@@ -432,7 +432,7 @@ impl Render for GitPicker {
                 }))
             })
             .key_context({
-                let mut key_context = KeyContext::new_with_defaults();
+                let mut key_context = KeyContext::new_with_defaults(cx.platform_info().os);
                 key_context.add("Pane");
                 key_context.add("GitPicker");
                 match self.tab {
@@ -485,6 +485,7 @@ impl Render for GitPicker {
     }
 }
 
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
 pub fn open_branches(
     workspace: &mut Workspace,
     _: &wu_actions::git::Branch,
@@ -503,6 +504,8 @@ pub fn open_stash(
     open_with_tab(workspace, GitPickerTab::Stashes, window, cx);
 }
 
+=======
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
 fn open_with_tab(
     workspace: &mut Workspace,
     tab: GitPickerTab,

@@ -598,6 +598,66 @@ async fn trash_continues_when_one_entry_fails(cx: &mut gpui::TestAppContext) {
 }
 
 #[gpui::test]
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
+=======
+async fn record_via_collab(cx: &mut gpui::TestAppContext) {
+    let mut cx = TestContext::new(cx).await;
+
+    // Manually update the `UndoManager::is_via_collab` field in order to
+    // simulate a Project Panel's Undo Manager in a collab scenario, acting as a
+    // client.
+    cx.panel.update(&mut cx.cx, |panel, _cx| {
+        panel.undo_manager.set_is_via_collab(true);
+    });
+
+    // Even though the rename operation should succeed, no operation should be
+    // recorded so calling undo or redo should not update the filesystem state.
+    cx.rename("a.txt", "renamed.txt").await;
+    cx.assert_fs_state_is(&["b.txt", "renamed.txt"]);
+
+    cx.undo().await;
+    cx.assert_fs_state_is(&["b.txt", "renamed.txt"]);
+
+    cx.redo().await;
+    cx.assert_fs_state_is(&["b.txt", "renamed.txt"]);
+}
+
+#[gpui::test]
+async fn undo_redo_unavailable_for_read_only_collab_guest(cx: &mut gpui::TestAppContext) {
+    let mut cx = TestContext::new(cx).await;
+    let focus_handle = cx
+        .panel
+        .read_with(&cx.cx, |panel, _| panel.focus_handle.clone());
+
+    cx.cx.update(|window, cx| {
+        assert!(window.is_action_available_in(&crate::Undo, &focus_handle, cx));
+        assert!(window.is_action_available_in(&crate::Redo, &focus_handle, cx));
+    });
+
+    // In order to simulate a read-only project, we mark it both as a collab
+    // session as well as being a guest, which only has read access.
+    // This is currently a bit redundant, seeing as these actions are already
+    // disabled in collab either way. However, we'll want to enable undo/redo in
+    // collab in the future and this test will ensure that, at that point, we
+    // continue to not allow undo/redo in read-only projects.
+    cx.panel.update(&mut cx.cx, |panel, cx| {
+        panel.project.update(cx, |project, cx| {
+            project.mark_as_collab_for_testing();
+            project.set_role(proto::ChannelRole::Guest, cx);
+        });
+
+        assert!(panel.project.read(cx).is_read_only(cx));
+        cx.notify();
+    });
+
+    cx.cx.update(|window, cx| {
+        assert!(!window.is_action_available_in(&crate::Undo, &focus_handle, cx));
+        assert!(!window.is_action_available_in(&crate::Redo, &focus_handle, cx));
+    });
+}
+
+#[gpui::test]
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
 async fn excluded_create_is_not_recorded(cx: &mut gpui::TestAppContext) {
     let mut cx = TestContext::new_with_tree(
         cx,

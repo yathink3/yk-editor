@@ -14,7 +14,10 @@ doctest = false
 
 [features]
 test-support = [
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
 
+=======
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
     "gpui/test-support",
     "rpc/test-support",
 ]
@@ -34,10 +37,7 @@ workspace.workspace = true
 wu_actions.workspace = true
 
 [dev-dependencies]
-client = { workspace = true, features = ["test-support"] }
 gpui = { workspace = true, features = ["test-support"] }
-rpc = { workspace = true, features = ["test-support"] }
-util = { workspace = true, features = ["test-support"] }
 
 [package.metadata.cargo-shear]
 ignored = ["component"]

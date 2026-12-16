@@ -32,6 +32,10 @@ use wasmtime::{
 pub use latest::CodeLabelSpanLiteral;
 pub use latest::{
     CodeLabel, CodeLabelSpan, Command, DebugAdapterBinary, ExtensionProject, Range,
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
+=======
+    zed::extension::context_server::ContextServerConfiguration,
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
     zed::extension::lsp::{
         Completion, CompletionKind, CompletionLabelDetails, InsertTextFormat, Symbol, SymbolKind,
     },
@@ -841,6 +845,80 @@ impl Extension {
         }
     }
 
+<<<<<<< f0b4db459933de41acc1b13c6d8555ae24402029
+=======
+    pub async fn call_context_server_command(
+        &self,
+        store: &mut Store<WasmState>,
+        context_server_id: Arc<str>,
+        project: Resource<ExtensionProject>,
+    ) -> wasmtime::Result<Result<Command, String>> {
+        match self {
+            Extension::V0_8_0(ext) => {
+                ext.call_context_server_command(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_6_0(ext) => {
+                ext.call_context_server_command(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_5_0(ext) => {
+                ext.call_context_server_command(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_4_0(ext) => {
+                ext.call_context_server_command(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_3_0(ext) => {
+                ext.call_context_server_command(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_2_0(ext) => Ok(ext
+                .call_context_server_command(store, &context_server_id, project)
+                .await?
+                .map(Into::into)),
+            Extension::V0_0_1(_)
+            | Extension::V0_0_4(_)
+            | Extension::V0_0_6(_)
+            | Extension::V0_1_0(_) => Err(wasmtime::Error::msg(
+                "`context_server_command` not available prior to v0.2.0",
+            )),
+        }
+    }
+
+    pub async fn call_context_server_configuration(
+        &self,
+        store: &mut Store<WasmState>,
+        context_server_id: Arc<str>,
+        project: Resource<ExtensionProject>,
+    ) -> wasmtime::Result<Result<Option<ContextServerConfiguration>, String>> {
+        match self {
+            Extension::V0_8_0(ext) => {
+                ext.call_context_server_configuration(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_6_0(ext) => {
+                ext.call_context_server_configuration(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_5_0(ext) => {
+                ext.call_context_server_configuration(store, &context_server_id, project)
+                    .await
+            }
+            Extension::V0_0_1(_)
+            | Extension::V0_0_4(_)
+            | Extension::V0_0_6(_)
+            | Extension::V0_1_0(_)
+            | Extension::V0_2_0(_)
+            | Extension::V0_3_0(_)
+            | Extension::V0_4_0(_) => Err(wasmtime::Error::msg(
+                "`context_server_configuration` not available prior to v0.5.0",
+            )),
+        }
+    }
+
+>>>>>>> 7ed6f7ea1709556d9b7a64e75506b72421b07fde
     pub async fn call_suggest_docs_packages(
         &self,
         store: &mut Store<WasmState>,
